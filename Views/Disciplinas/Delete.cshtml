@@ -1,0 +1,61 @@
+﻿@model Helluz.Models.Disciplina
+
+@{
+    ViewData["Title"] = "Eliminar Disciplina";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger">
+                <div class="card-header card-delete">
+                    <h4 class="mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación de Disciplina
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        ¿Estás seguro de que deseas eliminar esta disciplina?
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4"><i class="fas fa-book"></i> Nombre de Disciplina:</dt>
+                        <dd class="col-sm-8">@Model.NombreDisciplina</dd>
+
+                        <dt class="col-sm-4"><i class="fas fa-align-left"></i> Descripción:</dt>
+                        <dd class="col-sm-8">@Model.Descripcion</dd>
+
+                        <dt class="col-sm-4"><i class="fas fa-info-circle"></i> Estado:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Estado)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle"></i> Activo
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-times-circle"></i> Inactivo
+                                </span>
+                            }
+                        </dd>
+                    </dl>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdDisciplina" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas btn-back fa-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas btn-delete fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

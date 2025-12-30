@@ -1,0 +1,125 @@
+﻿/* --- ESTRUCTURA GLOBAL --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fondo con imagen */
+body {
+    background-color: #000;
+    background-image: url("/imagenes/HelluzLogo.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 800px;
+    color: #fff;
+    position: relative;
+    flex: 1;
+}
+
+/* Capa oscura para contraste */
+.overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* --- SECCIÓN HERO --- */
+.hero {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 8rem 2rem;
+    flex: 1 0 auto; /* Permite que empuje el footer hacia abajo */
+}
+
+    .hero h1 {
+        font-weight: 800;
+        font-size: 3rem;
+        color: #ff1e1e;
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        color: #f8f9fa;
+        margin-top: 1rem;
+    }
+
+/* --- BOTONES --- */
+.btn-primary {
+    background-color: #dc3545;
+    border: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .btn-primary:hover {
+        background-color: #ff1e1e;
+        transform: scale(1.05);
+    }
+
+/* --- SECCIÓN FEATURES --- */
+.features {
+    z-index: 2;
+    position: relative;
+    padding: 4rem 2rem;
+    background: rgba(0, 0, 0, 0.8);
+    flex: 1 0 auto; /* también empuja el footer */
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: #ff1e1e;
+}
+
+/* --- FOOTER --- */
+footer {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 1.5rem;
+    color: #ccc;
+    background: #111;
+    z-index: 2;
+    position: relative;
+    width: 100%;
+}
+
+/* --- CORRECCIÓN DE CLASE MAL ESCRITA --- */
+.container {
+    flex: 1;
+}
+
+/* Solo los iconos */
+.icons-footer i {
+    color: #fff;
+    margin-left: 10px;
+    font-size: 1.2rem; /* opcional */
+}
+
+/* Opcional: efecto hover blanco con transparencia */
+.icons-footer a:hover i {
+    opacity: 0.7;
+}
+
+footer.icons-footer {
+    display: flex;
+    flex-wrap: wrap; /* Permite que se acomoden en varias filas si no caben */
+    justify-content: center; /* Centra todo horizontalmente */
+    align-items: center;
+    gap: 10px; /* Espacio entre iconos y texto */
+    text-align: center;
+}
+
+    footer.icons-footer small {
+        flex-basis: 100%; /* El texto ocupa toda la fila en móviles */
+        margin-bottom: 0.5rem;
+    }
+
+    footer.icons-footer a {
+        display: inline-flex; /* Para centrar el ícono dentro del enlace */
+        align-items: center;
+        justify-content: center;
+    }

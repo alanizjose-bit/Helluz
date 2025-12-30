@@ -1,0 +1,63 @@
+﻿@model Helluz.Models.Sucursal
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Sucursal</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Departamento" class="form-label fw-bold">
+                    <i class="fas fa-user-tag text-primary"></i> Departamento de la sucursal
+                </label>
+                <select asp-for="Departamento"
+                        class="form-select"
+                        asp-items="ViewBag.Departamentos">
+                    <option value="">-- Seleccione un departamento --</option>
+                </select>
+                <small class="form-text text-muted">
+                    <i class="fas fa-info-circle"></i>
+                    Define los permisos y accesos del usuario
+                </small>
+                <span asp-validation-for="Departamento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Direccion" class="control-label"></label>
+                <input asp-for="Direccion" class="form-control" />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IpRed" class="control-label"></label>
+                <input asp-for="IpRed" class="form-control" />
+                <span asp-validation-for="IpRed" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Mascara" class="control-label"></label>
+                <input asp-for="Mascara" class="form-control" />
+                <span asp-validation-for="Mascara" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

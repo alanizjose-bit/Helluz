@@ -1,0 +1,110 @@
+﻿@model Helluz.Models.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <strong>¡Atención!</strong> Está a punto de eliminar el siguiente usuario. Esta acción no se puede deshacer.
+                    </div>
+
+                    <h5 class="mb-3">Información del Usuario:</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong><i class="fas fa-hashtag"></i> ID:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.IdUsuario
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong><i class="fas fa-user"></i> Nombre de Usuario:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.NombreUsuario
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong><i class="fas fa-user-tag"></i> Rol:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @if (Model.Rol == Helluz.Dto.Roles.administrador)
+                            {
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-crown"></i> Administrador
+                                </span>
+                            }
+                            else if (Model.Rol == Helluz.Dto.Roles.instructor)
+                            {
+                                <span class="badge bg-info">
+                                    <i class="fas fa-chalkboard-teacher"></i> Instructor
+                                </span>
+                            }
+                           
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong><i class="fas fa-building"></i> Sucursal:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Sucursal?.Nombre
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong><i class="fas fa-toggle-on"></i> Estado:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @if (Model.Estado)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check"></i> Activo
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-times"></i> Inactivo
+                                </span>
+                            }
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdUsuario" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Confirmar Eliminación
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

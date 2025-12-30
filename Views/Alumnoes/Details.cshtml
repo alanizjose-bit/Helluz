@@ -1,0 +1,106 @@
+﻿@model Helluz.Models.Alumno
+
+@{
+    ViewData["Title"] = "Detalles del Alumno";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-graduate"></i> Detalles del Alumno
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <!-- Encabezado principal -->
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-circle fa-5x text-primary mb-3"></i>
+                        <h3 class="fw-bold text-dark">
+                            @Model.Nombre @Model.Apellido
+                        </h3>
+                        <p class="text-muted mb-1">
+                            <i class="fas fa-id-card"></i> Carnet:
+                            <strong class="text-dark">@Model.Carnet</strong>
+                        </p>
+                        <p class="mb-0">
+                            <span class="badge bg-info text-dark fs-6">
+                                <i class="fas fa-user-tag"></i> ID: #@Model.IdAlumno
+                            </span>
+                        </p>
+                    </div>
+
+                    <!-- Detalles -->
+                    <dl class="row">
+                        <dt class="col-sm-4">Nombre:</dt>
+                        <dd class="col-sm-8">@Model.Nombre</dd>
+
+                        <dt class="col-sm-4">Apellido:</dt>
+                        <dd class="col-sm-8">@Model.Apellido</dd>
+
+                        <dt class="col-sm-4">Fecha de Nacimiento:</dt>
+                        <dd class="col-sm-8">
+                            <i class="fas fa-calendar-alt"></i>
+                            @Model.FechaNacimiento?.ToString("yyyy-MM-dd") ?? ""
+                        </dd>
+
+                        <dt class="col-sm-4">Celular:</dt>
+                        <dd class="col-sm-8">
+                            <i class="fas fa-phone"></i> @Model.Celular
+                        </dd>
+
+                        <dt class="col-sm-4">Nro. Emergencia:</dt>
+                        <dd class="col-sm-8">
+                            <i class="fas fa-phone-volume"></i> @Model.NroEmergencia
+                        </dd>
+
+                        <dt class="col-sm-4">Correo:</dt>
+                        <dd class="col-sm-8">
+                            <i class="fas fa-envelope"></i> @Model.Correo
+                        </dd>
+
+                        <dt class="col-sm-4">Estado:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Estado)
+                            {
+                                <h5>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle"></i> ACTIVO
+                                    </span>
+                                </h5>
+                            }
+                            else
+                            {
+                                <h5>
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times-circle"></i> INACTIVO
+                                    </span>
+                                </h5>
+                            }
+                        </dd>
+                    </dl>
+
+                    <hr>
+
+                    <!-- Botones de acción -->
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas btn-back fa-arrow-left"></i> Volver al Listado
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model.IdAlumno" class="btn btn-warning me-2">
+                                <i class="fas btn-edit fa-edit"></i> Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.IdAlumno" class="btn btn-danger">
+                                <i class="fas btn-delete fa-trash"></i> Eliminar
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
